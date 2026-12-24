@@ -78,6 +78,6 @@ def receive_message():
    except Exception as e:
        print(f"❌ Error: {str(e)}")
        return "Error", 500
-if __name__ == "__main__":
+if _ _name_ _ == "_ _main_ _":
    app.run(debug=True)
-has context menu
+ 

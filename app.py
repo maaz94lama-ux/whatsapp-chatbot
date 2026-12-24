@@ -1,19 +1,11 @@
 from flask import Flask, request
-
 import requests
-
 import os
-
 from dotenv import load_dotenv
-
 import anthropic
-
 # Load secret keys from .env file
-
 load_dotenv()
-
 app = Flask(__name__)
-
 # Get values from environment variables
 
 VERIFY_TOKEN = os.environ.get("VERIFY_TOKEN")

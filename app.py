@@ -27,7 +27,7 @@ def get_ai_response(user_message):
        return response.text
    except Exception as e:
        print(f"❌ Gemini Error: {str(e)}")
-       return f"Sorry, I had a moment — please try again! Error: {str(e)}"
+       return f"Thanks for your message! 🥤 We've received it and will get back to you shortly!"
 # --------------------------
 # WEBHOOK VERIFICATION (GET)
 # --------------------------

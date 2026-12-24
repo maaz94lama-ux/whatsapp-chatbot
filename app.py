@@ -78,6 +78,8 @@ def receive_message():
    except Exception as e:
        print(f"❌ Error: {str(e)}")
        return "Error", 500
-if _ _name_ _ == "_ _main_ _":
-   app.run(debug=True)
+
+if __name__ == "__main__":
+
+    app.run(host="0.0.0.0", port=10000)
  

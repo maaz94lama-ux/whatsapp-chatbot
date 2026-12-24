@@ -7,27 +7,16 @@ import anthropic
 load_dotenv()
 app = Flask(__name__)
 # Get values from environment variables
-
 VERIFY_TOKEN = os.environ.get("VERIFY_TOKEN")
-
 ACCESS_TOKEN = os.environ.get("ACCESS_TOKEN")
-
 PHONE_NUMBER_ID = os.environ.get("PHONE_NUMBER_ID")
-
 CLAUDE_API_KEY = os.environ.get("CLAUDE_API_KEY")
-
 # Configure Claude AI
-
 client = anthropic.Anthropic(api_key=CLAUDE_API_KEY)
-
 # --------------------------
-
 # ZOAL AI RESPONSE FUNCTION
-
 # --------------------------
-
 def get_ai_response(user_message):
-
     print(f"💬 Asking Claude: {user_message}")
 
     try:

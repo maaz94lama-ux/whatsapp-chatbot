@@ -10,24 +10,48 @@ app = Flask(__name__)
 VERIFY_TOKEN = os.environ.get("VERIFY_TOKEN")
 ACCESS_TOKEN = os.environ.get("ACCESS_TOKEN")
 PHONE_NUMBER_ID = os.environ.get("PHONE_NUMBER_ID")
-GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY")
-# Configure Gemini AI
-genai.configure(api_key=GEMINI_API_KEY)
-model = genai.GenerativeModel("gemini-3.9-flash")
+GEMINI_API_KEY = os.environ.get("CLAUDE_API_KEY")
+# Configure Claude AI
+import anthropic
+CLAUDE_API_KEY = os.environ.get("CLAUDE_API_KEY")
+client = anthropic.Anthropic(api_key=CLAUDE_API_KEY)
 # --------------------------
 # ZOAL AI RESPONSE FUNCTION
 # --------------------------
 def get_ai_response(user_message):
-   print(f"🧠 Asking Gemini: {user_message}")
-   try:
-       system_prompt = "You are Zoal AI, my personal helpful assistant. Be friendly, clear, and concise."
-       full_message = f"{system_prompt}\n\nUser: {user_message}"
-       response = model.generate_content(full_message)
-       print(f"✅ Gemini replied successfully")
-       return response.text
-   except Exception as e:
-       print(f"❌ Gemini Error: {str(e)}")
-       return f"Thanks for your message! 🥤 We've received it and will get back to you shortly!"
+
+    print(f"💬 Asking Claude: {user_message}")
+
+    try:
+
+        system_prompt = "You are Zoal AI, my personal helpful assistant. Be friendly, clear, and concise."
+
+        message = client.messages.create(
+
+            model="claude-3-haiku-20240307",
+
+            max_tokens=512,
+
+            system=system_prompt,
+
+            messages=[
+
+                {"role": "user", "content": user_message}
+
+            ]
+
+        )
+
+        print(f"✅ Claude replied successfully")
+
+        return message.content[0].text
+
+    except Exception as e:
+
+        print(f"❌ Claude Error: {str(e)}")
+
+        return "Thanks for your message! 🥤 We've received it and will get back to you shortly!"
+ 
 # --------------------------
 # WEBHOOK VERIFICATION (GET)
 # --------------------------

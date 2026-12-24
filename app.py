@@ -17,29 +17,7 @@ model = genai.GenerativeModel("gemini-2.0-flash")
 # --------------------------
 # WEBHOOK VERIFICATION
 # --------------------------
-@app.route("/webhook", methods=["GET"])
-def webhook_verify():
-   mode = request.args.get("hub.mode")
-   token = request.args.get("hub.verify_token")
-   challenge = request.args.get("hub.challenge")
-   if mode == "subscribe" and token == VERIFY_TOKEN:
-       return (challenge), 200
-   else:
-       return "Verification failed", 403
-# --------------------------
-# ZOAL AI — YOUR AI ASSISTANT 🤍
-# --------------------------
-def get_ai_response(user_message):
-   try:
-       system_prompt = "You are Zoal AI, my personal helpful assistant. Be friendly, clear, and concise."
-       full_message = f"{system_prompt}\n\nUser: {user_message}"
-       response = model.generate_content(full_message)
-       return response.text
-   except Exception as e:
-       return f"Sorry, I had a moment — please try again! Error: {str(e)}"
-# --------------------------
-# RECEIVE & SEND MESSAGES
-# --------------------------
+
 @app.route("/webhook", methods=["POST"])
 
 def receive_message():

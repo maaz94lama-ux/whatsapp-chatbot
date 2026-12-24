@@ -41,33 +41,74 @@ def get_ai_response(user_message):
 # RECEIVE & SEND MESSAGES
 # --------------------------
 @app.route("/webhook", methods=["POST"])
+
 def receive_message():
-   data = request.get_json()
-   try:
-       # Extract the message
-       entry = data["entry"][0]
-       changes = entry["changes"][0]
-       value = changes["value"]
-       message = value["messages"][0]
-       message_text = message["text"]["body"]
-       recipient = message["from"]
-       # Get reply from Zoal AI
-       ai_reply = get_ai_response(message_text)
-       # Send reply back to WhatsApp
-       url = f"https://graph.facebook.com/v18.0/{PHONE_NUMBER_ID}/messages"
-       headers = {
-           "Authorization": f"Bearer {ACCESS_TOKEN}",
-           "Content-Type": "application/json"
-       }
-       payload = {
-           "messaging_product": "whatsapp",
-           "to": recipient,
-           "text": {"body": ai_reply}
-       }
-       requests.post(url, headers=headers, json=payload)
-       return "OK", 200
-   except Exception as e:
-       print(f"Error: {e}")
-       return "OK", 200
+
+    data = request.get_json()
+
+    print(f"📩 Full data received: {data}")  # Debug: see everything
+
+    try:
+
+        entry = data["entry"][0]
+
+        changes = entry["changes"][0]
+
+        value = changes["value"]
+
+        # ✅ Use .get() so it doesn't crash if 'messages' is missing
+
+        if "messages" in value:
+
+            message = value["messages"][0]
+
+            message_text = message["text"]["body"]
+
+            recipient = message["from"]
+
+            print(f"💬 From {recipient}: {message_text}")
+
+            ai_reply = get_ai_response(message_text)
+
+            print(f"🤖 Zool replies: {ai_reply}")
+
+            # Send reply back to WhatsApp
+
+            url = f"https://graph.facebook.com/v18.0/{PHONE_NUMBER_ID}/messages"
+
+            headers = {
+
+                "Authorization": f"Bearer {ACCESS_TOKEN}",
+
+                "Content-Type": "application/json"
+
+            }
+
+            payload = {
+
+                "messaging_product": "whatsapp",
+
+                "to": recipient,
+
+                "text": {"body": ai_reply}
+
+            }
+
+            response = requests.post(url, headers=headers, json=payload)
+
+            print(f"📤 Sent to WhatsApp: {response.status_code}")
+
+        else:
+
+            print("ℹ️ Not a message event — skipping")
+
+        return "OK", 200
+
+    except Exception as e:
+
+        print(f"❌ Error: {str(e)}")
+
+        return "Error", 500
+ 
 if __name__ == "__main__":
    app.run(debug=True)

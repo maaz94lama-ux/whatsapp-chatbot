@@ -23,7 +23,7 @@ def webhook_verify():
    token = request.args.get("hub.verify_token")
    challenge = request.args.get("hub.challenge")
    if mode == "subscribe" and token == VERIFY_TOKEN:
-       return int(challenge), 200
+       return (challenge), 200
    else:
        return "Verification failed", 403
 # --------------------------

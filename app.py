@@ -1,30 +1,19 @@
 from flask import Flask, request
-
 import requests
-
 import os
-
 from dotenv import load_dotenv
-
 import google.generativeai as genai
-
 load_dotenv()
-
 app = Flask(__name__)
-
 VERIFY_TOKEN = os.environ.get("VERIFY_TOKEN")
-
 ACCESS_TOKEN = os.environ.get("ACCESS_TOKEN")
-
 PHONE_NUMBER_ID = os.environ.get("PHONE_NUMBER_ID")
-
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY")
-
 genai.configure(api_key=GEMINI_API_KEY)
-
 def get_ai_response(user_message):
 
     print(f"💬 Asking Gemini: {user_message}")
+
 
     try:
 

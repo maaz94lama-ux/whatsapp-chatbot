@@ -34,4 +34,55 @@ def get_ai_response(user_message):
         print(f"❌ Error: {str(e)}")
 
         return "Thanks for your message! 🥤 We've received it and will get back to you shortly!"
+        # --------------------------
+# WEBHOOK VERIFICATION (GET)
+# --------------------------
+@app.route("/webhook", methods=["GET"])
+def webhook_verify():
+   mode = request.args.get("hub.mode")
+   token = request.args.get("hub.verify_token")
+   challenge = request.args.get("hub.challenge")
+   if mode == "subscribe" and token == VERIFY_TOKEN:
+       print("✅ WEBHOOK VERIFIED!")
+       return challenge, 200
+   else:
+       return "Verification failed", 403
+# --------------------------
+# RECEIVE & SEND MESSAGES (POST)
+# --------------------------
+@app.route("/webhook", methods=["POST"])
+def receive_message():
+   data = request.get_json()
+   print(f"📩 Full data received: {data}")
+   try:
+       entry = data["entry"][0]
+       changes = entry["changes"][0]
+       value = changes["value"]
+       if "messages" in value:
+           message = value["messages"][0]
+           message_text = message["text"]["body"]
+           recipient = message["from"]
+           print(f"💬 From {recipient}: {message_text}")
+           ai_reply = get_ai_response(message_text)
+           print(f"🤖 Zoal replies: {ai_reply}")
+           # Send reply back to WhatsApp
+           url = f"https://graph.facebook.com/v18.0/{PHONE_NUMBER_ID}/messages"
+           headers = {
+               "Authorization": f"Bearer {ACCESS_TOKEN}",
+               "Content-Type": "application/json"
+           }
+           payload = {
+               "messaging_product": "whatsapp",
+               "to": recipient,
+               "text": {"body": ai_reply}
+           }
+           response = requests.post(url, headers=headers, json=payload)
+           print(f"📤 Sent to WhatsApp: {response.status_code}")
+       else:
+           print("ℹ️ Not a message event — skipping")
+       return "OK", 200
+   except Exception as e:
+       print(f"❌ Error: {str(e)}")
+       return "Error", 500
+has context menu
  

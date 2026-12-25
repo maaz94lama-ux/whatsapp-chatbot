@@ -50,7 +50,7 @@ def get_ai_response(user_message):
 
         full_prompt = f"{system_prompt}\n\nUser: {user_message}"
 
-        model = genai.GenerativeModel("gemini-1.5-flash")
+        model = genai.GenerativeModel("gemini-3.8-flash")
 
         response = model.generate_content(full_prompt)
 
